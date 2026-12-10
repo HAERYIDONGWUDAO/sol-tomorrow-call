@@ -6,6 +6,7 @@ def main():
     # Gate: exactly one non-blank sentence naming level, day and catalyst.
     assert "\n" not in LINE and LINE.strip()
     assert "$148.60" in LINE and "tomorrow" in LINE
+    assert len(LINE) <= 199, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt","w",encoding="utf-8") as f: f.write(LINE)
 if __name__=="__main__": main()
